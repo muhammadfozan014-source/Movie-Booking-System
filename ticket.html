@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Tickets & Showtimes - CineGrand Theater</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="./images/logo/logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-sm navbar-dark sticky-top" style="background-color: #0a0a0a;">
+    <div class="container">
+        <a href="index.html" class="navbar-brand">
+            <img src="./images/logo/logo.png" alt="CineGrand Theater" height="40" class="me-2">
+            CineGrand
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#Nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="Nav">
+           <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./movies.html" class="nav-link">Movies</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./showtimes.html" class="nav-link">Showtimes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./tickets.html" class="nav-link active">Tickets</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul> 
+            
+            <div class="d-flex">
+                <span id="user-greeting" class="user-greeting d-none me-3">Welcome, <span id="username-display">User</span>!</span>
+                <button id="auth-btn" class="btn btn-outline-light me-2">Sign In</button>
+                <button id="logout-btn" class="btn btn-warning d-none">Log Out</button>
+            </div>             
+        </div>
+    </div>
+  </nav>
+    
+  <!-- Hero Section -->
+  <section class="tickets-hero">
+    <div class="container">
+        <div class="tickets-hero-content text-center">
+            <h1 class="display-4 fw-bold">Movie Tickets & Showtimes</h1>
+            <p class="lead">Book your tickets for the latest blockbusters and timeless classics</p>
+            <a href="#now-showing" class="btn btn-warning btn-lg mt-3">View Now Showing</a>
+        </div>
+    </div>
+  </section>
+
+  <!-- Now Showing Section -->
+  <section id="now-showing" class="py-5 bg-dark text-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Now Showing</h2>
+        
+        <div class="row g-4">
+            <!-- Movie 1 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://via.placeholder.com/300x450" alt="Movie Poster" class="img-fluid">
+                        <div class="movie-rating">8.5/10</div>
+                    </div>
+                    <div class="movie-info p-3">
+                        <h3>Dune: Part Two</h3>
+                        <div class="movie-meta mb-2">
+                            <span class="badge bg-warning text-dark me-2">PG-13</span>
+                            <span>2h 46m</span>
+                        </div>
+                        <p class="text-muted">Sci-Fi, Adventure</p>
+                        <a href="#" class="btn btn-outline-warning w-100 mt-2">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://via.placeholder.com/300x450" alt="Movie Poster" class="img-fluid">
+                        <div class="movie-rating">7.9/10</div>
+                    </div>
+                    <div class="movie-info p-3">
+                        <h3>Kung Fu Panda 4</h3>
+                        <div class="movie-meta mb-2">
+                            <span class="badge bg-warning text-dark me-2">PG</span>
+                            <span>1h 34m</span>
+                        </div>
+                        <p class="text-muted">Animation, Action</p>
+                        <a href="#" class="btn btn-outline-warning w-100 mt-2">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://via.placeholder.com/300x450" alt="Movie Poster" class="img-fluid">
+                        <div class="movie-rating">9.1/10</div>
+                    </div>
+                    <div class="movie-info p-3">
+                        <h3>Oppenheimer</h3>
+                        <div class="movie-meta mb-2">
+                            <span class="badge bg-warning text-dark me-2">R</span>
+                            <span>3h 0m</span>
+                        </div>
+                        <p class="text-muted">Biography, Drama</p>
+                        <a href="#" class="btn btn-outline-warning w-100 mt-2">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://via.placeholder.com/300x450" alt="Movie Poster" class="img-fluid">
+                        <div class="movie-rating">8.3/10</div>
+                    </div>
+                    <div class="movie-info p-3">
+                        <h3>The Batman</h3>
+                        <div class="movie-meta mb-2">
+                            <span class="badge bg-warning text-dark me-2">PG-13</span>
+                            <span>2h 56m</span>
+                        </div>
+                        <p class="text-muted">Action, Crime</p>
+                        <a href="#" class="btn btn-outline-warning w-100 mt-2">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section py-5 bg-black text-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Ticket Prices</h2>
+        
+        <div class="row g-4">
+            <!-- Standard Ticket -->
+            <div class="col-md-4">
+                <div class="pricing-card h-100">
+                    <div class="pricing-header p-4">
+                        <h3>Standard</h3>
+                        <div class="price display-4 fw-bold">
+                            $12.99
+                        </div>
+                        <p class="text-muted">Regular admission</p>
+                    </div>
+                    <div class="pricing-body p-4">
+                        <ul class="features-list list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> Standard seating</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 2D & 3D movies</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> All showtimes</li>
+                            <li class="mb-3"><i class="fas fa-times text-muted me-2"></i> No premium seating</li>
+                            <li class="mb-3"><i class="fas fa-times text-muted me-2"></i> No concessions discount</li>
+                        </ul>
+                        <a href="#booking-form" class="btn btn-warning w-100">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Ticket -->
+            <div class="col-md-4">
+                <div class="pricing-card h-100 border-warning border-2">
+                    <div class="pricing-header p-4 bg-dark">
+                        <h3>Premium</h3>
+                        <div class="price display-4 fw-bold">
+                            $18.99
+                        </div>
+                        <p class="text-warning">Best value</p>
+                    </div>
+                    <div class="pricing-body p-4">
+                        <ul class="features-list list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> Premium recliner seating</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 2D, 3D & IMAX</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> All showtimes</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> Reserved seating</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 10% concessions discount</li>
+                        </ul>
+                        <a href="#booking-form" class="btn btn-warning w-100">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Pack -->
+            <div class="col-md-4">
+                <div class="pricing-card h-100">
+                    <div class="pricing-header p-4">
+                        <h3>Family Pack</h3>
+                        <div class="price display-4 fw-bold">
+                            $39.99
+                        </div>
+                        <p class="text-muted">For 4 people</p>
+                    </div>
+                    <div class="pricing-body p-4">
+                        <ul class="features-list list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 4 standard tickets</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 2D & 3D movies</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> All showtimes</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 1 large popcorn free</li>
+                            <li class="mb-3"><i class="fas fa-check text-warning me-2"></i> 4 small drinks</li>
+                        </ul>
+                        <a href="#booking-form" class="btn btn-warning w-100">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <div class="alert alert-warning d-inline-block">
+                <i class="fas fa-info-circle me-2"></i> Seniors (65+) and children (under 12) get $2 off standard tickets
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Booking Form Section -->
+  <section id="booking-form" class="booking-section py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card bg-black border-warning">
+                    <div class="card-header bg-dark border-warning">
+                        <h2 class="mb-0 text-center">Book Your Tickets</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="booking-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="movie" class="form-label">Movie</label>
+                                    <select id="movie" class="form-select bg-dark text-white" required>
+                                        <option value="">Select a movie</option>
+                                        <option value="dune">Dune: Part Two</option>
+                                        <option value="kungfu">Kung Fu Panda 4</option>
+                                        <option value="oppenheimer">Oppenheimer</option>
+                                        <option value="batman">The Batman</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Date</label>
+                                    <input type="date" id="date" class="form-control bg-dark text-white" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="time" class="form-label">Showtime</label>
+                                    <select id="time" class="form-select bg-dark text-white" required>
+                                        <option value="">Select showtime</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                        <option value="20:00">8:00 PM</option>
+                                        <option value="23:00">11:00 PM</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="ticket-type" class="form-label">Ticket Type</label>
+                                    <select id="ticket-type" class="form-select bg-dark text-white" required>
+                                        <option value="">Select ticket type</option>
+                                        <option value="standard">Standard - $12.99</option>
+                                        <option value="premium">Premium - $18.99</option>
+                                        <option value="family">Family Pack - $39.99</option>
+                                        <option value="senior">Senior (65+) - $10.99</option>
+                                        <option value="child">Child (under 12) - $10.99</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="quantity" class="form-label">Number of Tickets</label>
+                                    <input type="number" id="quantity" min="1" max="10" class="form-control bg-dark text-white" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="seats" class="form-label">Seat Preference</label>
+                                    <select id="seats" class="form-select bg-dark text-white">
+                                        <option value="">No preference</option>
+                                        <option value="front">Front</option>
+                                        <option value="middle">Middle</option>
+                                        <option value="back">Back</option>
+                                        <option value="aisle">Aisle</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <h5 class="mb-3">Personal Information</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" id="name" class="form-control bg-dark text-white" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" id="email" class="form-control bg-dark text-white" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-control bg-dark text-white" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="payment" class="form-label">Payment Method</label>
+                                    <select id="payment" class="form-select bg-dark text-white" required>
+                                        <option value="">Select payment</option>
+                                        <option value="credit">Credit Card</option>
+                                        <option value="debit">Debit Card</option>
+                                        <option value="paypal">PayPal</option>
+                                        <option value="gpay">Google Pay</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="terms" required>
+                                        <label class="form-check-label" for="terms">
+                                            I agree to the <a href="#" class="text-warning">Terms & Conditions</a>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-warning btn-lg w-100">Complete Booking</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Theater Experience Section -->
+  <section class="experience-section py-5 bg-black text-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Theater Experience</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-couch fa-3x text-warning"></i>
+                    </div>
+                    <h3>Premium Seating</h3>
+                    <p>Enjoy our luxurious recliner seats with extra legroom and adjustable headrests for maximum comfort.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-volume-up fa-3x text-warning"></i>
+                    </div>
+                    <h3>Dolby Atmos</h3>
+                    <p>Immersive surround sound technology that puts you at the center of the movie's action.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-film fa-3x text-warning"></i>
+                    </div>
+                    <h3>4K Laser Projection</h3>
+                    <p>Crystal-clear images with our state-of-the-art 4K laser projection systems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Concessions Section -->
+  <section class="concessions-section py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2>Movie Snacks & Drinks</h2>
+                <p class="lead">Complete your movie experience with our delicious concessions.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-6 mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-popcorn text-warning me-3 fa-2x"></i>
+                            <div>
+                                <h5 class="mb-1">Popcorn</h5>
+                                <p class="mb-0 text-muted">Small $5 | Medium $7 | Large $9</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-cocktail text-warning me-3 fa-2x"></i>
+                            <div>
+                                <h5 class="mb-1">Drinks</h5>
+                                <p class="mb-0 text-muted">Small $4 | Medium $6 | Large $8</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-candy-cane text-warning me-3 fa-2x"></i>
+                            <div>
+                                <h5 class="mb-1">Candy</h5>
+                                <p class="mb-0 text-muted">From $3.50</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 mb-4">
+                        <div class="d-flex">
+                            <i class="fas fa-hotdog text-warning me-3 fa-2x"></i>
+                            <div>
+                                <h5 class="mb-1">Hot Dogs</h5>
+                                <p class="mb-0 text-muted">$6.50 each</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-4">
+                    <i class="fas fa-tag me-2"></i> Get 10% off concessions when you purchase Premium tickets!
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <img src="https://via.placeholder.com/600x400" alt="Concessions" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer pt-5 bg-black text-white">
+    <div class="container">
+        <div class="row g-4">
+            <!-- About Column -->
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="./images/logo/logo.png" alt="CineGrand" height="40" class="me-2">
+                        <h4 class="fw-bold mb-0 text-warning">CineGrand</h4>
+                    </div>
+                    <p class="mb-4">Your premier destination for the ultimate movie experience. State-of-the-art theaters with premium comfort and sound.</p>
+                    <div class="social-icons mt-auto">
+                        <h6 class="text-warning mb-3">Follow Us</h6>
+                        <div class="d-flex">
+                            <a href="#" class="social-icon me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6">
+                <h6 class="text-warning mb-3 fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="./index.html" class="footer-link">Home</a></li>
+                    <li class="mb-2"><a href="./movies.html" class="footer-link">Movies</a></li>
+                    <li class="mb-2"><a href="./showtimes.html" class="footer-link">Showtimes</a></li>
+                    <li class="mb-2"><a href="./tickets.html" class="footer-link">Tickets</a></li>
+                    <li class="mb-2"><a href="./about.html" class="footer-link">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Information Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6">
+                <h6 class="text-warning mb-3 fw-bold">Information</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">Gift Cards</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Membership</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Careers</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">News</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="col-lg-4 col-md-6">
+                <h6 class="text-warning mb-3 fw-bold">Contact Us</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-map-marker-alt text-warning me-2 mt-1"></i>
+                        <span>123 Cinema Avenue, Downtown, New York, NY 10001</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-phone-alt text-warning me-2"></i>
+                        <span>(212) 555-1234</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-envelope text-warning me-2"></i>
+                        <span>info@cinegrand.com</span>
+                    </li>
+                    <li class="mb-4 d-flex align-items-center">
+                        <i class="fas fa-clock text-warning me-2"></i>
+                        <span>Open daily from 10:00 AM to 1:00 AM</span>
+                    </li>
+                </ul>
+                
+                <div class="payment-methods">
+                    <h6 class="text-warning mb-2 fw-bold">We Accept</h6>
+                    <div class="d-flex flex-wrap">
+                        <i class="fab fa-cc-visa fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-mastercard fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-amex fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-paypal fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-apple-pay fa-2x mb-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Row -->
+        <div class="row mt-5">
+            <div class="col-12 text-center py-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <p class="mb-0 text-muted">
+                    &copy; <span id="currentYear"></span> CineGrand Theater. All Rights Reserved. 
+                    <span class="d-block d-sm-inline">Website by <a href="#" class="text-warning">MovieLovers</a>.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-warning rounded-circle" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    
+    // Back to top button
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTopButton.style.display = 'block';
+        } else {
+            backToTopButton.style.display = 'none';
+        }
+    });
+    
+    backToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="./HomePage-Images/_Black_And_Yellow_Modern_Event_Producer_Initial_Logo_1__(1)-transformed.png">
+    <link rel="stylesheet" href="./bootstrap-5.3.3-dist/css/bootstrap.css">
+    <script src="./bootstrap-5.3.3-dist/js/bootstrap.bundle.js"></script>
+    <script src="./jquery-3.7.1.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <title>Queries</title>
+</head>
+<body>
+
+    <!---------------------------------- Navbar Start ------------------------------ -->
+
+            <!-- Auth Modal -->
+    <div class="modal fade auth-modal" id="authModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <ul class="nav nav-tabs auth-tabs" id="authTabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="login-tab" data-bs-toggle="tab" href="#login-form">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="signup-tab" data-bs-toggle="tab" href="#signup-form">Sign Up</a>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="tab-content" id="authTabsContent">
+                        <!-- Login Form -->
+                        <div class="tab-pane fade show active" id="login-form">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="loginEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-theatre w-100">Login</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-muted">Forgot password?</a>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Signup Form -->
+                        <div class="tab-pane fade" id="signup-form">
+                            <form id="signupForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="signupEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="signupEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="signupPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="signupPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="acceptTerms" required>
+                                    <label class="form-check-label" for="acceptTerms">I agree to the <a href="#" class="text-theatre">Terms and Conditions</a></label>
+                                </div>
+                                <button type="submit" class="btn btn-theatre w-100">Sign Up</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-dark sticky-top" style="background-color: black;">
+        <a href="#home" class="navbar-brand ms-3">Theatre show</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#Nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end ms-3 me-2" id="Nav">
+           <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Theater.html" class="nav-link">Theater</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./ArtistGallery.html" class="nav-link">Movie Trailer</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Booking.html" class="nav-link">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Queries.html" class="nav-link">Queries</a>
+                </li>
+            </ul> 
+            <div class="ms-3" id="auth-section">
+                <span id="user-greeting" class="user-greeting d-none">Welcome, <span id="username-display">User</span>!</span>
+                <button id="auth-btn" class="btn btn-outline-light me-2">Log In</button>
+                <button id="logout-btn" class="btn btn-theatre d-none">Log Out</button>
+            </div>             
+        </div>
+    </nav>
+    
+    <!---------------------------------- Navbar End ------------------------------ -->
+
+    <!---------------------------------- FAQ-sec Start ------------------------------ -->
+    
+    <div class="FAQ-sec">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 Faq-info">
+                    <h2 class="fw-bold">Frequently Asked Questions</h2>
+                    <p>We hope you’ve found the information you were looking for. If you have further questions, please search our Support Center or feel free to reach out to us via email for assistance.                </p>
+                    <a href="mailto:theatreshow@gmail.com" class="btn btn-dark py-1 px-4 rounded-5">Mail</a>
+                </div>
+                <div class="col-lg-6" style="margin-top: 80px;">
+                    <div class="accordion accordion-flush" id="accordionFlushExample">
+                        <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                            What is Theatre show ?
+                            </button>
+                        </h2>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body">
+                                <p>A theatre show is a live performance presented on stage in a theatre or other venue. It usually features actors performing a scripted play or musical, often with elaborate costumes, sets, lighting, and music.</p>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                            How can I find out more about a specific show ?
+                            </button>
+                        </h2>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body">
+                                <p>You can visit the theatre's official website or check reviews and summaries online for detailed information about the show's content, cast, and crew.</p>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                                What can I watch on Theatre show ?
+                            </button>
+                        </h2>
+                        <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body">
+                                <p> Theatre has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.</p>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                                Where can I watch ?
+                            </button>
+                        </h2>
+                        <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body">
+                                <p> Watch anywhere, anytime. Your Theatre shows at Theatreshow.com from your personal computer or on any internet-connected device that offers the search engine, including smart TVs, smartphones, tablets, etc.</p>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+                            Is Theatre show good for kids ?
+                        </button>
+                        </h2>
+                        <div id="flush-collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body">
+                                <p>Yes, Theatre shows can help develop children’s creativity, imagination, language skills, emotional intelligence, and social skills</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!---------------------------------- FAQ-sec Start ------------------------------ -->
+    
+    <!---------------------------------- Contact-sec Start ------------------------------ -->
+    
+    <div class="Contact-sec">
+        <div class="container" id="Contact">
+            <div class="row col-lg-12 col-md-12 col-sm-12 col-12 text-center Con-h" style="height: 80px;">
+                <h3 class="fw-bold" style="font-family: arial;">Contact</h3>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div>
+        <div class="row d-flex justify-content-center Con-form">
+            <div class="col-lg-5 mt-3 pe-0" style="box-shadow: 0px 0px 10px 3px  rgba(0, 0, 0, 0.1);">
+                <div class="col-lg-12 mb-3 mt-3 Con-info" style="position: relative; height: 100px;">
+                    <div class="col-lg-12 Contact-details">
+                    <h5 class="fw-bold"><i class="fa-solid fa-location-dot me-2"></i> Address</h5>
+                    <p style="font-size: 12px; margin-left: 29px;">A108 Adam Street, New York, NY <br> 535022</p>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3 mt-3 Con-info" style="position: relative; height: 100px;">
+                    <div class="col-lg-12 Contact-details">
+                    <h5 class="fw-bold"><i class="fa-solid fa-phone me-2"></i> Call Us</h5>
+                    <p style="font-size: 12px; margin-left: 32px;">+1 5589 55488 55</p>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3 mt-3 Con-info" style="position: relative; height: 100px;">
+                    <div class="col-lg-12 Contact-details">
+                    <h5 class="fw-bold"> <i class="fa-solid fa-envelope me-2"></i> Email Us</h5>
+                    <p style="font-size: 12px; margin-left: 33px;">Theatreshow@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3 mt-3 Con-info" style="position: relative; height: 100px;">
+                    <div class="col-lg-12 Contact-details">
+                    <h5 class="fw-bold"> <i class="fa-solid fa-clock me-2"></i> Open Hours :</h5>
+                    <p style="font-size: 12px; margin-left: 32px;">Mon-Sun: 11AM - 23PM</p>
+                    </div>
+                </div>
+            </div>
+            <form class="row col-lg-5 g-3 ps-0 ms-2" style="box-shadow: 0px 0px 10px 1px rgba(0, 0, 0, 0.1); background: white;">
+                <div class="form-floating col-md-12">
+                    <input type="text" class="form-control" id="name" placeholder="Name" required>
+                    <label for="name" class="form-label text-secondary ps-3">Name</label>
+                </div>
+                <div class="form-floating col-md-12">
+                    <input type="email" class="form-control" id="email" placeholder="email" required>
+                    <label for="email" class="form-label text-secondary ps-3">Email</label>
+                </div>
+                <div class="form-floating col-12">
+                    <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                    <label for="subject" class="form-label text-secondary ps-3">Subject</label>
+                </div>
+                <div class="form-floating col-12">
+                  <textarea class="form-control" id="com" placeholder="Comment" style="height: 200px"></textarea>
+                  <label for="com" class="text-secondary ps-3">Comment</label>
+                </div>
+                <div class="col-12 ms-2">
+                  <button type="submit" class="btn btn-dark Con-btn">Submit</button>
+                </div>
+              </form>
+        </div>
+    </div>
+    </div>
+    
+    <!---------------------------------- Contact-sec End ------------------------------ -->
+    
+    <!---------------------------------- Feedback-sec Start ------------------------------ -->
+    
+    <div class="Feedback-sec" style="height: 770px; margin-bottom: 80px;">
+        <div class="container d-flex justify-content-center align-items-center">
+            <div class="row d-flex justify-content-center align-items-center">
+                <div class="col-lg-6 me-lg-5 me-md-0 col-md-7 ms-sm-5" style=" height: 150px;">
+                    <h3 class="fw-bold">Give your feedback to improve our services</h3>
+                    <p>Your thoughts and opinions are important to us. Whether you have suggestions, comments, or concerns, we would love to hear from you.</p>
+                </div>
+                <div class="row col-lg-4 feedback-form">
+                    <div class="col-lg-12">
+                        <h5 class="fw-bold" style="margin-bottom: 20px; margin-top: 25px;">Share your feedback</h4>
+                        <h6 class="mb-2">Rate your experience</h6>
+                        <button class="feedback-btn btn-1">
+                            <i class="fa-solid fa-face-angry emojis"></i>
+                        </button>
+                        <button class="feedback-btn btn-2">
+                            <i class="fa-solid fa-face-frown-open emojis"></i>
+                        </button>
+                        <button class="feedback-btn btn-3">
+                            <i class="fa-solid fa-face-meh emojis"></i>
+                        </button>
+                        <button class="feedback-btn btn-4">
+                            <i class="fa-solid fa-face-smile emojis"></i>
+                        </button>
+                        <button class="feedback-btn btn-5">
+                            <i class="fa-solid fa-face-grin-hearts emojis"></i>
+                        </button>
+                        <div class="col-12">
+                            <p class="click-info info-1">Very bad</p>
+                            <p class="click-info info-2">Bad</p>
+                            <p class="click-info info-3">Neutral</p>
+                            <p class="click-info info-4">Good</p>
+                            <p class="click-info info-5">Awesome !</p>
+                        </div>
+                        <div class="col-12">
+                            <h6 class="QA-h">What did you like ?</h6>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                <label class="form-check-label mt-1" for="flexRadioDefault1">
+                                  Delivery speed
+                                </label>
+                            </div>
+                        <div class="col-12 pt-2 fb-radio">
+                            <div class="form-check mb-0 pb-0">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                <label class="form-check-label" for="flexRadioDefault1">
+                                  Product quality
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12 pt-2 fb-radio">
+                            <div class="form-check mb-0 pb-0">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                <label class="form-check-label" for="flexRadioDefault1">
+                                  Politeness and competence of stuff
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12 pt-2 fb-radio">
+                            <div class="form-check mb-0 pb-0">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                <label class="form-check-label" for="flexRadioDefault1">
+                                  Customer support
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12 pt-2">
+                            <h6 class="mt-2">Your comment (optional)</h6>
+                            <div class="form-floating">
+                                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"></textarea>
+                                <label for="floatingTextarea2" class="l-1">Describe your experience here</label>
+                              </div>
+                        </div>
+                        <div class="col-12" style="margin-top: 13px;">
+                            <button type="submit" class="btn btn-dark w-100 rounded-5">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!---------------------------------- Feedback-sec End ------------------------------ -->
+
+   <!---------------------------------- Footer Start ------------------------------ -->
+<div class="footer pt-5">
+    <div class="container">
+        <div class="row text-light g-4">
+            <!-- About Column -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="d-flex flex-column h-100">
+                    <h4 class="fw-bold mb-3 text-warning">Theatre Show</h4>
+                    <p class="mb-4">Bringing world-class theatrical experiences to audiences since 1995. Our mission is to entertain, inspire, and create unforgettable memories.</p>
+                    <div class="social-icons mt-auto">
+                        <h6 class="text-warning mb-3">Follow Us</h6>
+                        <div class="d-flex">
+                            <a href="#" class="social-icon me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6 col-6">
+                <h6 class="text-warning mb-3 fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="./index.html" class="footer-link">Home</a></li>
+                    <li class="mb-2"><a href="./Auditorium.html" class="footer-link">Movie Trailer</a></li>
+                    <li class="mb-2"><a href="./ArtistGallery.html" class="footer-link">Theatery</a></li>
+                    <li class="mb-2"><a href="./Booking.html" class="footer-link">Booking</a></li>
+                    <li class="mb-2"><a href="./Queries.html" class="footer-link">Queries</a></li>
+                </ul>
+            </div>
+
+            <!-- Information Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6 col-6">
+                <h6 class="text-warning mb-3 fw-bold">Information</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">About Us</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Our Team</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Careers</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Press</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <h6 class="text-warning mb-3 fw-bold">Contact Us</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-map-marker-alt text-warning me-2 mt-1"></i>
+                        <span>123 Theatre Street, West End, London, W1 1AA, UK</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-phone-alt text-warning me-2"></i>
+                        <span>+44 20 7946 0958</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-envelope text-warning me-2"></i>
+                        <span>info@theatreshow.com</span>
+                    </li>
+                    <li class="mb-4 d-flex align-items-center">
+                        <i class="fas fa-clock text-warning me-2"></i>
+                        <span>Box Office: Mon-Sat 10am-8pm</span>
+                    </li>
+                </ul>
+                
+                <div class="payment-methods">
+                    <h6 class="text-warning mb-2 fw-bold">Payment Methods</h6>
+                    <div class="d-flex flex-wrap">
+                        <i class="fab fa-cc-visa fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-mastercard fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-amex fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-paypal fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-apple-pay fa-2x mb-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Row -->
+        <div class="row mt-5">
+            <div class="col-12 text-center py-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <p class="mb-0 text-muted">
+                    &copy; <span id="currentYear"></span> Theatre Show. All Rights Reserved. 
+                    <span class="d-block d-sm-inline">Designed with <i class="fas fa-heart text-danger"></i> for theatre lovers.</span>
+                </p>
+            </div>
+        </div>
+         <button id="backToTop" title="Go to top">↑</button>
+    </div>
+</div>
+<!---------------------------------- Footer End ------------------------------ -->
+
+
+    <script src="newjs.js">
+
+        
+
+    </script>
+    
+</body>
+</html>

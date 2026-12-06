@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="./HomePage-Images/_Black_And_Yellow_Modern_Event_Producer_Initial_Logo_1__(1)-transformed.png">
+    <link rel="stylesheet" href="./bootstrap-5.3.3-dist/css/bootstrap.css">
+    <script src="./bootstrap-5.3.3-dist/js/bootstrap.bundle.js"></script>
+    <script src="./jquery-3.7.1.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <title>Queries</title>
+</head>
+<body>
+
+    <!---------------------------------- Navbar Start ------------------------------ -->
+
+            <!-- Auth Modal -->
+    <div class="modal fade auth-modal" id="authModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <ul class="nav nav-tabs auth-tabs" id="authTabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="login-tab" data-bs-toggle="tab" href="#login-form">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="signup-tab" data-bs-toggle="tab" href="#signup-form">Sign Up</a>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="tab-content" id="authTabsContent">
+                        <!-- Login Form -->
+                        <div class="tab-pane fade show active" id="login-form">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="loginEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-theatre w-100">Login</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-muted">Forgot password?</a>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Signup Form -->
+                        <div class="tab-pane fade" id="signup-form">
+                            <form id="signupForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="signupEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="signupEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="signupPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="signupPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="acceptTerms" required>
+                                    <label class="form-check-label" for="acceptTerms">I agree to the <a href="#" class="text-theatre">Terms and Conditions</a></label>
+                                </div>
+                                <button type="submit" class="btn btn-theatre w-100">Sign Up</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-dark sticky-top" style="background-color: black;">
+        <a href="#home" class="navbar-brand ms-3">Theatre show</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#Nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end ms-3 me-2" id="Nav">
+           <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Theater.html" class="nav-link">Theater</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Movie Trailer.html" class="nav-link">Movie Trailer</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Booking.html" class="nav-link">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Queries.html" class="nav-link">Queries</a>
+                </li>
+            </ul> 
+            <div class="ms-3" id="auth-section">
+                <span id="user-greeting" class="user-greeting d-none">Welcome, <span id="username-display">User</span>!</span>
+                <button id="auth-btn" class="btn btn-outline-light me-2">Log In</button>
+                <button id="logout-btn" class="btn btn-theatre d-none">Log Out</button>
+            </div>             
+        </div>
+    </nav>
+    
+    <!---------------------------------- Navbar End ------------------------------ -->
+
+
+    <!---------------------------------- Home-sec Start ------------------------------ -->
+
+    <div class="home-bg" id="home">
+        <div class="container">
+            <div class="row home-page">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-12 text-lg-start text-md-start text-sm-center text-center mt-sm-5 mt-5 text-box animate__animated animate__fadeInLeft">
+                    <h1 class="text-light fw-bold">Bring on the show</h1>
+                    <p class="text-light">Shows for any mood, from the riveting to the heartfelt <br> to those based on real life.</p>
+                    <a href="#main-sec" class="btn W-btn btn-theatre rounded-5 me-2">Watch now</a>
+                    <a href="#newsletter" class="btn W-btn btn-outline-light rounded-5">Subscribe</a>
+                    <div class="mt-4 countdown-timer animate__animated animate__pulse animate__infinite">
+                        <h5>Next Show Starts In:</h5>
+                        <div id="countdown" class="d-flex justify-content-center">
+                            <div class="text-center mx-2">
+                                <div id="days" class="fw-bold fs-3">00</div>
+                                <div>Days</div>
+                            </div>
+                            <div class="text-center mx-2">
+                                <div id="hours" class="fw-bold fs-3">00</div>
+                                <div>Hours</div>
+                            </div>
+                            <div class="text-center mx-2">
+                                <div id="minutes" class="fw-bold fs-3">00</div>
+                                <div>Minutes</div>
+                            </div>
+                            <div class="text-center mx-2">
+                                <div id="seconds" class="fw-bold fs-3">00</div>
+                                <div>Seconds</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-lg-6 col-md-6 col-sm-12 col-12 img-box">
+                    <div class="col-lg-3 gx-5 col-md-6 col-sm-3 col-3 mb-md-2 ./HomePage-Images/image.png"></div>
+                    <div class="col-lg-3 gx-5 col-md-6 col-sm-3 col-3 img-2 animate__animated animate__fadeIn animate__delay-1s"></div>
+                    <div class="col-lg-3 gx-5 col-md-6 col-sm-3 col-3 img-3 animate__animated animate__fadeIn animate__delay-2s"></div>
+                    <div class="col-lg-3 gx-5 col-md-6 col-sm-3 col-3 img-4 animate__animated animate__fadeIn animate__delay-3s"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!---------------------------------- Home-sec End ------------------------------ -->
+
+
+    <!---------------------------------- Main-sec Start ------------------------------ -->
+
+    <div class="main-sec text-light" style="background-color: #000000;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 L-show" id="main-sec">
+                    <h3 class="fw-bold">Latest Shows</h3>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show1.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/The snowman.jpg" class="card-img-top " alt="" >
+                        <div class="Star-box">
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                        <p class="Rating">4.2</p>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">The Snowman</h6>
+                            <p class="card-text">The Snowman is a beloved, magical theatrical production based on the classic 1978 picture book by Raymond Briggs.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-primary">Family</span>
+                                <span class="text-muted">2h 15m</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                <a href="./show2.html"><div class="card bg-dark">
+                    <img src="./HomePage-Images/hamilton.jpg" class="card-img-top " alt="" >
+                    <div class="Star-box">
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                    <p class="Rating">4.0</p>
+                    </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Hamilton</h6>
+                            <p class="card-text">Hamilton is a groundbreaking musical that tells the story of Alexander Hamilton through a dynamic blend of hip-hop.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Musical</span>
+                                <span class="text-muted">2h 45m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show3.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Richard II.png" class="card-img-top " alt="" >
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.1</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Richard II</h6>
+                            <p class="card-text">Richard II is a historical tragedy by William Shakespeare that focuses on the complex reign of King Richard II.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Drama</span>
+                                <span class="text-muted">2h 30m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show4.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Moonwalkers.png" class="card-img-top " alt="" >
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.3</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">The Moonwalkers</h6>
+                            <p class="card-text">The Moonwalkers is an electrifying and captivating theatre production that takes audiences on a journey.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-info">Sci-Fi</span>
+                                <span class="text-muted">1h 50m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="row T-Now">
+                <div class="col-12">
+                    <h3 class="fw-bold">Trending Now</h3>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show5.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Wicked.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.6</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Wicked</h6>
+                            <p class="card-text">" Wicked " is a musical that reimagines the classic story of The Wizard of Oz.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Musical</span>
+                                <span class="text-muted">2h 45m</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                <a href="./show6.html"><div class="card bg-dark">
+                    <img src="./HomePage-Images/Matilda.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.5</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Matilda The Musical</h6>
+                            <p class="card-text">Matilda the Musical is a captivating stage adaptation of Roald Dahl's beloved children's book.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-primary">Family</span>
+                                <span class="text-muted">2h 15m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show7.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Hansel & Gretal.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.8</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Hansel and Gretal</h6>
+                            <p class="card-text">Hansel and Gretel is a magical and captivating theatre production based on the famous Brothers Grimm fairy tale.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Fantasy</span>
+                                <span class="text-muted">1h 45m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show8.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Amaze.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.4</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Jamie Allan's Amaze</h6>
+                            <p class="card-text">Jamie Allan's Amaze is a thrilling and visually stunning theatre show that blends magic, illusion, and cutting-edge.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-secondary">Magic</span>
+                                <span class="text-muted">1h 30m</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="row T-Now">
+                <div class="col-12">
+                    <h3 class="fw-bold">Upcoming shows</h3>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show9.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/image-removebg-preview (2).png" class="card-img-top " alt="">
+                        <div class="Star-box">
+                        <p class="Rating fw-bold text-secondary">Opens 19 Dec 2024</p>
+                        </div>
+                        <div class="card-body" style="position: relative;top: 3px;">
+                            <h6 class="card-title">Matthew Bourne's Swan Lake</h6>
+                            <p class="card-text">Matthew Bourne's Swan Lake is a bold and innovative reimagining of the classic ballet, known for its striking twist.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Ballet</span>
+                                <span class="text-muted">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show10.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/event-hero-image_44494.jpg" class="card-img-top " alt="">
+                        <div class="Star-box">
+                        <p class="Rating fw-bold text-secondary">Opens 19 Dec 2024</p>
+                        </div>
+                        <div class="card-body" style="position: relative;top: 3px;">
+                            <h6 class="card-title">Tom Fletcher's The Creakers</h6>
+                            <p class="card-text">Tom Fletcher's The Creakers is a captivating and imaginative theatre production based on children's book.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-primary">Family</span>
+                                <span class="text-muted">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show11.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/event-hero-image_44358.jpg" class="card-img-top " alt="">
+                        <div class="Star-box">
+                        <p class="Rating fw-bold text-secondary">Opens 19 Dec 2024</p>
+                        </div>
+                        <div class="card-body" style="position: relative;top: 3px;">
+                            <h6 class="card-title">Aladdin Pantomime</h6>
+                            <p class="card-text">Aladdin Pantomime is a fun-filled and enchanting theatrical production that brings the classic tale of Aladdin.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Pantomime</span>
+                                <span class="text-muted">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show12.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/violas-room-a-christmas-tale.jpg" class="card-img-top " alt="">
+                        <div class="Star-box">
+                        <p class="Rating fw-bold text-secondary">Opens 19 Dec 2024</p>
+                        </div>
+                        <div class="card-body" style="position: relative;top: 3px;">
+                            <h6 class="card-title">Voila's Room</h6>
+                            <p class="card-text">Voila's Room is an intimate and thought-provoking theatre production that takes audiences on a deeply emotional journey.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-info">Drama</span>
+                                <span class="text-muted">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="row Magazines">
+                <div class="col-12">
+                    <h3 class="fw-bold">Related Magazines</h3>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show13.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/MNT_Oct23_Share_1080x1080.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.5</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">My Neighbour Totoro</h6>
+                            <p class="card-text">My Neighbour Totoro is a heartwarming and magical stage adaptation of the beloved Studio Ghibli animated film.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-primary">Animation</span>
+                                <span class="text-muted">Magazine</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show14.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/1dc5e22bded62f34-PhntomoftheOper900x600-3.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.0</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Phantom of the Opera</h6>
+                            <p class="card-text">The Phantom of the Opera is a legendary musical by Andrew Lloyd Webber, based on Gaston Leroux's novel.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Musical</span>
+                                <span class="text-muted">Magazine</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show15.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/1440x580right.jpg" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.4</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">A Pissedmas Carol</h6>
+                            <p class="card-text">A Pissedmas Carol is a bold, irreverent, and hilariously twisted take on the classic A Christmas Carol.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Comedy</span>
+                                <span class="text-muted">Magazine</span>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12 box">
+                    <a href="./show16.html"><div class="card bg-dark">
+                        <img src="./HomePage-Images/Strange.png" class="card-img-top " alt="">
+                            <div class="Star-box">
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+                                <p class="Rating">4.2</p>
+                            </div>
+                        <div class="card-body">
+                            <h6 class="card-title">Dr Strangelove</h6>
+                            <p class="card-text">Dr. Strangelove is a darkly comedic and satirical theatre adaptation of Stanley Kubrick's.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-secondary">Satire</span>
+                                <span class="text-muted">Magazine</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Testimonials Section -->
+        <div class="row testimonials mt-5">
+            <div class="col-12 text-center mb-4">
+                <h3 class="fw-bold">What Our Audience Says</h3>
+                <p class="text-muted">Hear from theatre lovers like you</p>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="testimonial-card animate__animated animate__fadeIn">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="testimonial-img me-3" alt="Sarah J.">
+                        <div>
+                            <h5 class="mb-0">Sarah J.</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The production of Hamilton was absolutely breathtaking! The performances were stellar and the staging was innovative. Will definitely come back for more shows!"</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="testimonial-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="testimonial-img me-3" alt="Michael T.">
+                        <div>
+                            <h5 class="mb-0">Michael T.</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Took my kids to see Matilda and they were mesmerized from start to finish. The theatre facilities are excellent and the staff were very helpful."</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="testimonial-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="testimonial-img me-3" alt="Emily R.">
+                        <div>
+                            <h5 class="mb-0">Emily R.</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The Moonwalkers show was a visual masterpiece. The combination of technology and live performance created an unforgettable experience. Highly recommend!"</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Newsletter Section -->
+        <div class="row newsletter-section mt-5" id="newsletter">
+            <div class="col-12 text-center mb-4">
+                <h3 class="fw-bold">Stay Updated</h3>
+                <p class="text-muted">Subscribe to our newsletter for the latest shows and offers</p>
+            </div>
+            
+            <div class="col-12">
+                <form class="newsletter-form">
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email address" required>
+                        <button class="btn btn-theatre" type="submit">Subscribe</button>
+                    </div>
+                    <div class="form-check text-center">
+                        <input class="form-check-input" type="checkbox" id="newsletterCheck" checked>
+                        <label class="form-check-label" for="newsletterCheck">
+                            I agree to receive updates and promotional offers
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!---------------------------------- Main-sec End ------------------------------ -->
+
+<!---------------------------------- Footer Start ------------------------------ -->
+<div class="footer pt-5">
+    <div class="container">
+        <div class="row text-light g-4">
+            <!-- About Column -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="d-flex flex-column h-100">
+                    <h4 class="fw-bold mb-3 text-warning">Theatre Show</h4>
+                    <p class="mb-4">Bringing world-class theatrical experiences to audiences since 1995. Our mission is to entertain, inspire, and create unforgettable memories.</p>
+                    <div class="social-icons mt-auto">
+                        <h6 class="text-warning mb-3">Follow Us</h6>
+                        <div class="d-flex">
+                            <a href="#" class="social-icon me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6 col-6">
+                <h6 class="text-warning mb-3 fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="./index.html" class="footer-link">Home</a></li>
+                    <li class="mb-2"><a href="./Auditorium.html" class="footer-link">Movie Trailer</a></li>
+                    <li class="mb-2"><a href="./ArtistGallery.html" class="footer-link">Theatery</a></li>
+                    <li class="mb-2"><a href="./Booking.html" class="footer-link">Booking</a></li>
+                    <li class="mb-2"><a href="./Queries.html" class="footer-link">Queries</a></li>
+                </ul>
+            </div>
+
+            <!-- Information Column -->
+            <div class="col-lg-2 col-md-3 col-sm-6 col-6">
+                <h6 class="text-warning mb-3 fw-bold">Information</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">About Us</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Our Team</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Careers</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Press</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <h6 class="text-warning mb-3 fw-bold">Contact Us</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-start">
+                        <i class="fas fa-map-marker-alt text-warning me-2 mt-1"></i>
+                        <span>123 Theatre Street, West End, London, W1 1AA, UK</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-phone-alt text-warning me-2"></i>
+                        <span>+44 20 7946 0958</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="fas fa-envelope text-warning me-2"></i>
+                        <span>info@theatreshow.com</span>
+                    </li>
+                    <li class="mb-4 d-flex align-items-center">
+                        <i class="fas fa-clock text-warning me-2"></i>
+                        <span>Box Office: Mon-Sat 10am-8pm</span>
+                    </li>
+                </ul>
+                
+                <div class="payment-methods">
+                    <h6 class="text-warning mb-2 fw-bold">Payment Methods</h6>
+                    <!-- <div class="d-flex flex-wrap">
+                        <i class="fab fa-cc-visa fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-mastercard fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-amex fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-paypal fa-2x me-3 mb-2"></i>
+                        <i class="fab fa-cc-apple-pay fa-2x mb-2"></i>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Row -->
+        <div class="row mt-5">
+            <div class="col-12 text-center py-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <p class="mb-0 text-muted">
+                    &copy; <span id="currentYear"></span> Theatre Show. All Rights Reserved. 
+                    <span class="d-block d-sm-inline">Designed with <i class="fas fa-heart text-danger"></i> for theatre lovers.</span>
+                </p>
+            </div>
+        </div>
+         <button id="backToTop" title="Go to top">↑</button>
+    </div>
+</div>
+<!---------------------------------- Footer End ------------------------------ -->
+
+
+<script>
+    // Update copyright year automatically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+
+    <!---------------------------------- Footer End ------------------------------ -->
+
+      <script src="newjs.js"></script>
+      
+     <script>
+        // Back to top button
+        window.onscroll = function() {
+            scrollFunction();
+        };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                document.getElementById("backToTop").style.display = "block";
+            } else {
+                document.getElementById("backToTop").style.display = "none";
+            }
+        }
+
+        document.getElementById("backToTop").addEventListener("click", function() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const nextShowDate = new Date();
+            nextShowDate.setDate(now.getDate() + 7); // Next show in 7 days
+            nextShowDate.setHours(19, 0, 0, 0); // Set to 7 PM
+            
+            const diff = nextShowDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById("days").textContent = days.toString().padStart(2, '0');
+            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Auth modal functionality
+        document.getElementById("auth-btn").addEventListener("click", function() {
+            var authModal = new bootstrap.Modal(document.getElementById('authModal'));
+            authModal.show();
+        });
+
+        // Simulate login (for demo purposes)
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const username = email.split('@')[0];
+            
+            document.getElementById("username-display").textContent = username;
+            document.getElementById("user-greeting").classList.remove("d-none");
+            document.getElementById("logout-btn").classList.remove("d-none");
+            document.getElementById("auth-btn").classList.add("d-none");
+            
+            var authModal = bootstrap.Modal.getInstance(document.getElementById('authModal'));
+            authModal.hide();
+            
+            // Show welcome toast
+            const toast = `<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header bg-success text-white">
+                        <strong class="me-auto">Welcome back!</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        You've successfully logged in as ${username}.
+                    </div>
+                </div>
+            </div>`;
+            
+            document.body.insertAdjacentHTML('beforeend', toast);
+            
+            // Remove toast after 5 seconds
+            setTimeout(() => {
+                const toasts = document.querySelectorAll('.toast');
+                toasts.forEach(toast => {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => toast.remove(), 300);
+                });
+            }, 5000);
+        });
+
+        // Logout functionality
+        document.getElementById("logout-btn").addEventListener("click", function() {
+            document.getElementById("user-greeting").classList.add("d-none");
+            document.getElementById("logout-btn").classList.add("d-none");
+            document.getElementById("auth-btn").classList.remove("d-none");
+            
+            // Show logout toast
+            const toast = `<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header bg-primary text-white">
+                        <strong class="me-auto">Logged out</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        You've been successfully logged out.
+                    </div>
+                </div>
+            </div>`;
+            
+            document.body.insertAdjacentHTML('beforeend', toast);
+            
+            // Remove toast after 5 seconds
+            setTimeout(() => {
+                const toasts = document.querySelectorAll('.toast');
+                toasts.forEach(toast => {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => toast.remove(), 300);
+                });
+            }, 5000);
+        });
+
+        // Card hover animations
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.classList.add('animate-pop');
+            });
+            
+            card.addEventListener('animationend', function() {
+                this.classList.remove('animate-pop');
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            const toast = `<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header bg-success text-white">
+                        <strong class="me-auto">Subscribed!</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        Thank you for subscribing with ${email}. You'll receive our latest updates soon!
+                    </div>
+                </div>
+            </div>`;
+            
+            document.body.insertAdjacentHTML('beforeend', toast);
+            
+            // Clear form
+            this.reset();
+            
+            // Remove toast after 5 seconds
+            setTimeout(() => {
+                const toasts = document.querySelectorAll('.toast');
+                toasts.forEach(toast => {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => toast.remove(), 300);
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

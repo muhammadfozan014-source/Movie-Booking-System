@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieTime - Book Your Tickets Online</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#f59e0b'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="css/styl.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-['Pacifico'] text-primary">MovieTime</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-800 font-medium hover:text-primary transition">Home</a>
+                <a href="movie.html" class="text-gray-800 font-medium hover:text-primary transition">Movies</a>
+                <a href="theater.html" class="text-gray-800 font-medium hover:text-primary transition">Theaters</a>
+                <a href="#" class="text-gray-800 font-medium hover:text-primary transition">My Bookings</a>
+            </nav>
+            <div class="relative">
+                <div id="userGreeting" class="hidden">
+                    <span class="text-gray-800 font-medium" id="usernameDisplay"></span>
+                    <button id="logoutButton" class="ml-4 bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition">Logout</button>
+                </div>
+                <button id="signInButton" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white rounded-lg shadow-lg p-6 w-11/12 md:w-1/3">
+            <h2 class="text-2xl font-semibold mb-4">Sign In</h2>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control border border-gray-300 rounded-md p-2 w-full" id="loginEmail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control border border-gray-300 rounded-md p-2 w-full" id="loginPassword" required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-theatre w-full bg-primary text-white rounded-md py-2 hover:bg-blue-700 transition">Login</button>
+                <div class="text-center mt-3">
+                    <a href="#" class="text-muted">Forgot password?</a>
+                </div>
+            </form>
+            <button id="closeSignInModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero bg-gray-100 py-20">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">Welcome to MovieTime</h1>
+            <p class="text-lg text-gray-700">Book your tickets online and enjoy the show!</p>
+        </div>
+    </section>
+
+    <script>
+        // JavaScript for modal functionality and user authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const signInButton = document.getElementById('signInButton');
+            const signInModal = document.getElementById('signInModal');
+            const closeSignInModal = document.getElementById('closeSignInModal');
+            const logoutButton = document.getElementById('logoutButton');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            const userGreeting = document.getElementById('userGreeting');
+
+            // User management
+            const Auth = {
+                users: JSON.parse(localStorage.getItem('theatreUsers')) || [],
+                current:User  .getItem('theatreCurrentUser ') || null,
+
+                checkLoginStatus: function() {
+                    if (this.currentUser ) {
+                        const user = this.users.find(u => u.email === this.currentUser );
+                        if (user) {
+                            usernameDisplay.textContent = `Welcome, ${user.firstName}`;
+                            userGreeting.classList.remove('hidden');
+                            signInButton.classList.add('hidden');
+                            return true;
+                        }
+                    }
+                    userGreeting.classList.add('hidden');
+                    signInButton.classList.remove('hidden');
+                    return false;
+                },
+
+                login: function(email, password) {
+                    const user = this.users.find(u => u.email === email && u.password === password);
+                    if (user) {
+                        this.currentUser  = user.email;
+                        localStorage.setItem('theatreCurrentUser ', this.currentUser );
+                        this.checkLoginStatus();
+                        closeModal();
+                        return true;
+                    }
+                    return false;
+                },
+
+                logout: function() {
+                    this.currentUser  = null;
+                    localStorage.removeItem('theatreCurrentUser ');
+                    this.checkLoginStatus();
+                }
+            };
+
+            function openModal() {
+                signInModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                signInModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            signInButton.addEventListener('click', openModal);
+            closeSignInModal.addEventListener('click', closeModal);
+            signInModal.addEventListener('click', function(e) {
+                if (e.target === signInModal) {
+                    closeModal();
+                }
+            });
+
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                if (Auth.login(email, password)) {
+                    alert('Login successful!');
+                    document.getElementById('loginForm').reset();
+                } else {
+                    alert('Invalid email or password');
+                }
+            });
+
+            // Logout button functionality
+            logoutButton.addEventListener('click', function() {
+                Auth.logout();
+                alert('You have been logged out successfully!');
+            });
+
+            // Check login status on page load
+            Auth.checkLoginStatus();
+        });
+    </script>
+</body>
+</html>
