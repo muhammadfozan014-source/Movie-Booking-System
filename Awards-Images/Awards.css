@@ -1,0 +1,114 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    font-family: 'calibri';
+}
+.nav-link {
+    font-size: 15px;
+}
+.navbar-brand {
+    font-size: 18px;
+    font-weight: bold;
+}
+.Awards-bg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.home-h {
+    font-family: 'Helvetica';
+    font-weight: 800;
+    font-size: 60px;
+}
+.Nominees-sec {
+    height: 1720px;
+}
+.footer {
+    background: #000;
+}
+a {
+    text-decoration: none;
+}
+.f-l{ 
+    color: #767575;
+}
+.f-l:hover{ 
+    color: #9f9e9e;
+}
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    font-size: 18px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#backToTop:hover {
+    background-color: #555;
+}
+
+@media (max-width: 768px) {
+    .home-h {
+        font-size: 40px;
+    }
+}
+@media (min-width: 0px) and (max-width: 439px) {
+    .home-h {
+        font-size: 30px;
+    }
+}
+@media (min-width: 991px) and (max-width: 1199px) {
+    .Act-1 {
+        padding-right: 50px;
+    }
+    .Award-1 {
+        padding-left: 40px;
+    }
+}
+@media (min-width: 1400px) {
+    .award-2 {
+        height: 400px;
+        width: 400px;
+    }
+    .Nominees-sec {
+        height: 1900px;
+    }
+}
+@media (min-width: 0px) and (max-width: 991px) {
+    .award-1 {
+        width: 100%;
+    }
+    .Nominees-sec {
+        height: 3600px;
+    }
+    .award-2 {
+        width: 100%;
+        height: 465px;
+    }
+}
+@media (min-width: 0px) and (max-width:768px) {
+    .award-2 {
+        width: 100%;
+        height: auto;
+    }
+    .Nominees-sec {
+        height: 3450px;
+    }
+}
+@media (min-width: 991px) and (max-width:1199px) {
+    .Nominees-sec {
+        height: 1800px;
+    }
+}
+@media (min-width: 0px) and (max-width:325px) {
+    .Nominees-sec {
+        height: 3500px;
+    }
+}
